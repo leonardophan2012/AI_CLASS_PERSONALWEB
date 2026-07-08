@@ -1,0 +1,424 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leo | Portfolio</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#071d17;
+    color:white;
+    overflow-x:hidden;
+}
+
+/*================ NAVIGATION ================*/
+
+nav{
+    position:fixed;
+    top:0;
+    width:100%;
+    height:80px;
+    background:#004B87;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 7%;
+    z-index:1000;
+    box-shadow:0 5px 20px rgba(0,0,0,.35);
+}
+
+.logo{
+    font-size:32px;
+    font-weight:900;
+    color:white;
+    letter-spacing:2px;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:35px;
+}
+
+nav ul li a{
+    color:white;
+    text-decoration:none;
+    font-weight:700;
+    transition:.35s;
+}
+
+nav ul li a:hover{
+    color:#b8ff00;
+}
+
+/*================ HERO ================*/
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:120px 8%;
+    background:
+    radial-gradient(circle at 10% 20%,#b8ff00 0 18%,transparent 18%),
+    radial-gradient(circle at 85% 10%,#00e64d 0 20%,transparent 20%),
+    radial-gradient(circle at 90% 85%,#ff3d00 0 18%,transparent 18%),
+    linear-gradient(135deg,#0A4F3C,#071d17);
+    overflow:hidden;
+}
+
+.left{
+    width:55%;
+}
+
+.tag{
+    display:inline-block;
+    background:#b8ff00;
+    color:#071d17;
+    padding:10px 20px;
+    border-radius:50px;
+    font-weight:bold;
+    margin-bottom:25px;
+}
+
+h1{
+    font-size:75px;
+    line-height:1.05;
+    margin-bottom:20px;
+}
+
+h1 span{
+    color:#b8ff00;
+}
+
+.hero p{
+    font-size:20px;
+    line-height:1.8;
+    color:#ddd;
+    max-width:650px;
+}
+
+.buttons{
+    margin-top:40px;
+    display:flex;
+    gap:20px;
+}
+
+.btn{
+    padding:16px 38px;
+    text-decoration:none;
+    border-radius:50px;
+    font-weight:bold;
+    transition:.35s;
+}
+
+.primary{
+    background:#004B87;
+    color:white;
+}
+
+.secondary{
+    border:2px solid #b8ff00;
+    color:#b8ff00;
+}
+
+.btn:hover{
+    transform:translateY(-6px);
+}
+
+.primary:hover{
+    background:#2D2A8C;
+}
+
+.secondary:hover{
+    background:#b8ff00;
+    color:#071d17;
+}
+
+/*================ PLAYER CARD ================*/
+
+.card{
+    width:350px;
+    background:#161a58;
+    border-radius:35px;
+    padding:40px;
+    position:relative;
+    overflow:hidden;
+    box-shadow:0 25px 60px rgba(0,0,0,.45);
+}
+
+.card::before{
+    content:"14";
+    position:absolute;
+    right:-15px;
+    top:-40px;
+    font-size:210px;
+    font-weight:900;
+    color:rgba(255,255,255,.05);
+}
+
+.avatar{
+    width:130px;
+    height:130px;
+    border-radius:50%;
+    background:#b8ff00;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:#071d17;
+    font-size:50px;
+    font-weight:900;
+    margin-bottom:25px;
+}
+
+.card h2{
+    font-size:34px;
+    margin-bottom:8px;
+}
+
+.role{
+    color:#b8ff00;
+    margin-bottom:20px;
+}
+
+.stat{
+    display:flex;
+    justify-content:space-between;
+    margin:14px 0;
+    border-bottom:1px solid rgba(255,255,255,.08);
+    padding-bottom:10px;
+}
+
+/*================ SECTION ================*/
+
+section{
+    padding:110px 8%;
+}
+
+.title{
+    font-size:45px;
+    margin-bottom:50px;
+}
+
+.title span{
+    color:#b8ff00;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:30px;
+}
+
+.box{
+    background:#10251f;
+    border-left:7px solid #b8ff00;
+    padding:35px;
+    border-radius:25px;
+    transition:.35s;
+}
+
+.box:hover{
+    transform:translateY(-10px);
+    background:#004B87;
+}
+
+.box h3{
+    margin-bottom:15px;
+    font-size:24px;
+}
+
+.box p{
+    color:#d6d6d6;
+    line-height:1.7;
+}
+
+/*================ FOOTER ================*/
+
+footer{
+    text-align:center;
+    padding:40px;
+    background:#004B87;
+    font-weight:bold;
+}
+
+@media(max-width:900px){
+
+.hero{
+    flex-direction:column;
+    text-align:center;
+    gap:60px;
+}
+
+.left{
+    width:100%;
+}
+
+h1{
+    font-size:50px;
+}
+
+nav ul{
+    display:none;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">LEO</div>
+
+<ul>
+<li><a href="#about">About</a></li>
+<li><a href="#interests">Interests</a></li>
+<li><a href="#projects">Projects</a></li>
+</ul>
+
+</nav>
+
+<header class="hero">
+
+<div class="left">
+
+<div class="tag">PERSONAL PORTFOLIO</div>
+
+<h1>Hi, I'm <span>Leo</span>.</h1>
+
+<p>
+I'm a 14-year-old student passionate about Mathematics, Science, and Technology.
+I enjoy learning new concepts, solving problems, building coding projects, reading books, and playing games to relax.
+</p>
+
+<div class="buttons">
+
+<a href="#projects" class="btn primary">My Project</a>
+
+<a href="#about" class="btn secondary">About Me</a>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="avatar">L</div>
+
+<h2>Leo</h2>
+
+<div class="role">Student & Developer</div>
+
+<div class="stat">
+<span>Age</span>
+<strong>14</strong>
+</div>
+
+<div class="stat">
+<span>Favorite Subjects</span>
+<strong>3</strong>
+</div>
+
+<div class="stat">
+<span>Main Project</span>
+<strong>Study Web</strong>
+</div>
+
+<div class="stat">
+<span>Hobbies</span>
+<strong>Reading & Gaming</strong>
+</div>
+
+</div>
+
+</header>
+
+<section id="about">
+
+<h2 class="title">About <span>Me</span></h2>
+
+<div class="grid">
+
+<div class="box">
+<h3>Mathematics</h3>
+<p>I enjoy solving mathematical problems and improving my logical thinking through different challenges.</p>
+</div>
+
+<div class="box">
+<h3>Science</h3>
+<p>I like learning how the world works through scientific discoveries and experiments.</p>
+</div>
+
+<div class="box">
+<h3>Technology</h3>
+<p>I enjoy programming, creating websites, and exploring new technologies.</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="interests">
+
+<h2 class="title">Free <span>Time</span></h2>
+
+<div class="grid">
+
+<div class="box">
+<h3>📚 Reading Books</h3>
+<p>Reading helps me gain new knowledge while improving my creativity and vocabulary.</p>
+</div>
+
+<div class="box">
+<h3>🎮 Playing Games</h3>
+<p>I enjoy playing games during my free time because they help me relax after studying.</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="projects">
+
+<h2 class="title">Featured <span>Project</span></h2>
+
+<div class="grid">
+
+<div class="box">
+
+<h3>Study Web</h3>
+
+<p>
+A learning website that allows users to choose the subject they want to study and enter their current grade level.
+Based on those selections, the website recommends suitable lessons and generates practice questions tailored to the user's subject and grade.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+© 2026 Leo • Designed with a FIFA World Cup inspired style.
+
+</footer>
+
+</body>
+</html>
